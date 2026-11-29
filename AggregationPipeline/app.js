@@ -840,6 +840,19 @@ const employees18 = await Employee.aggregate([
   },
 ]);
 
+const employees19 = await Employee.aggregate([
+  {
+    $project: {
+      empName: 1,
+      salary: 1,
+      salaryString: {
+        $toString: "$salary",
+      },
+      _id: 0,
+    },
+  },
+]);
+
 
 app.listen(PORT, () => {
   console.log("server strated!");
