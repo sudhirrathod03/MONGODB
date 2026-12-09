@@ -914,6 +914,23 @@ const employees23 = await Employee.aggregate([
     },
   },
 ]);
+const employees24 = await Employee.aggregate([
+  {
+    $project: {
+      empName: 1,
+      contractEndDate: 1,
+      reminderDate: {
+        $dateSubtract: {
+          startDate: "$contractEndDate",
+          unit: "day",
+          amount: 30,
+        },
+      },
+      _id: 0,
+    },
+  },
+]);
+
 
 
 
