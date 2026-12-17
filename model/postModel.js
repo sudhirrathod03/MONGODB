@@ -10,6 +10,7 @@ const postSchema = new mongoose.Schema({
   likes: {
     type: Number,
   },
+
 });
 
 const Post = mongoose.model("Post", postSchema);
